@@ -1,6 +1,12 @@
+// File: ControlButtons.tsx — Start/Pause/Reset/Lap/Undo pill buttons with enable rules.
+// Purpose: single reusable Button enforces accessibility + disabled styling everywhere.
+
+// Import: Pressable for touch handling, Text for labels, View for the wrapping row.
 import { Pressable, Text, View } from 'react-native';
+// Import: button row/pill/color styles.
 import { controlStyles } from '../styles/controls.styles.ts';
 
+// Type: props contract — current flags + one callback per action.
 type Props = {
   running: boolean;
   canReset: boolean;
@@ -12,6 +18,7 @@ type Props = {
   onUndoLap: () => void;
 };
 
+// Component: one pill button — base style + color style + disabled override, a11y wired.
 function Button({
   style,
   label,
@@ -37,6 +44,8 @@ function Button({
   );
 }
 
+// Component: the button row. Start disabled while running; Pause/Lap only while running;
+// Reset only when there is something to clear; Undo appears only when laps exist.
 export function ControlButtons({
   running,
   canReset,

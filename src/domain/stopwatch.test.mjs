@@ -1,8 +1,16 @@
+// File: stopwatch.test.mjs — Node built-in tests for domain logic + reducer.
+// Run with: node --test src/domain/stopwatch.test.mjs
+
+// Import: strict assertions (deepEqual is strict, no type coercion).
 import assert from 'node:assert/strict';
+// Import: Node's built-in test runner API.
 import test from 'node:test';
+// Import: pure functions under test from the domain layer.
 import { buildLaps, elapsedAt, fastestLapIndex, formatTime } from './stopwatch.ts';
+// Import: reducer + initial state under test from the application layer.
 import { initialState, reducer } from '../application/stopwatchReducer.ts';
 
+// Test: formatTime renders mm:ss.cs, handles >59 minutes, and clamps negatives to zero.
 test('formats milliseconds as mm:ss.cs', () => {
   assert.equal(formatTime(0), '00:00.00');
   assert.equal(formatTime(12_450), '00:12.45');
@@ -12,6 +20,7 @@ test('formats milliseconds as mm:ss.cs', () => {
   assert.equal(formatTime(-5), '00:00.00');
 });
 
+// Test: buildLaps computes splits from totals; fastestLapIndex flags the min split.
 test('laps carry total and split, fastest flagged', () => {
   const laps = buildLaps([5_000, 12_000, 14_000]);
   assert.deepEqual(laps, [
@@ -23,6 +32,7 @@ test('laps carry total and split, fastest flagged', () => {
   assert.equal(fastestLapIndex(buildLaps([5_000])), -1);
 });
 
+// Test: full reducer lifecycle — start, tick, two laps, undo, pause, no-op tick, reset.
 test('reducer starts, ticks, pauses, laps, undoes and resets', () => {
   let state = initialState;
   state = reducer(state, { type: 'START', now: 1_000 });

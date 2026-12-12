@@ -1,12 +1,24 @@
+// File: StopwatchCard.tsx — composes the whole stopwatch UI inside the navy card.
+// Purpose: reads state/actions from context and wires them to child components.
+
+// Import: Text and View primitives.
 import { Text, View } from 'react-native';
+// Import: context hook exposing { state, actions }.
 import { useStopwatch } from '../../application/StopwatchContext.tsx';
+// Import: card-specific styles.
 import { cardStyles } from '../styles/card.styles.ts';
+// Import: Start/Pause/Reset/Lap/Undo button row.
 import { ControlButtons } from './ControlButtons.tsx';
+// Import: lap list (or empty-state hint).
 import { LapList } from './LapList.tsx';
+// Import: animated ring shown while running.
 import { PulseRing } from './PulseRing.tsx';
+// Import: Ready/Running/Paused status pill.
 import { StatusBadge } from './StatusBadge.tsx';
+// Import: large mm:ss.cs time readout.
 import { TimeDisplay } from './TimeDisplay.tsx';
 
+// Component: the card — title, subtitle, status, icon+pulse, time, controls, laps.
 export function StopwatchCard() {
   const { state, actions } = useStopwatch();
 

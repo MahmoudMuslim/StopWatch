@@ -1,3 +1,7 @@
+// File: tokens.ts — design tokens: single source for colors, radii, and spacing.
+// Purpose: every stylesheet reads from here so the theme changes in one place.
+
+// Constant: color palette — background/glows, navy card, button hues, status dots.
 export const colors = {
   background: '#F4F5FA',
   glowOne: '#DDE0FF',
@@ -18,6 +22,8 @@ export const colors = {
   disabled: '#FFFFFF22',
 };
 
+// Constant: corner radii — card rounding and fully-round pill buttons/badges.
 export const radius = { card: 28, pill: 999 };
 
+// Constant: spacing scale (xs→xl) used for padding/gaps/margins across stylesheets.
 export const space = { xs: 6, sm: 10, md: 16, lg: 24, xl: 28 };
